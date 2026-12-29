@@ -3,7 +3,8 @@ plugins {
     id 'maven-publish'
 }
 
-version = '1.1.0-alpha.3'
+def mcVersion = providers.gradleProperty('mcVersion').getOrElse('1.20.1')
+version = "1.1.0-alpha.4-mc${mcVersion}"
 group = 'io.github.huvubb'
 
 repositories {
@@ -16,15 +17,23 @@ repositories {
 }
 
 dependencies {
-    minecraft 'com.mojang:minecraft:1.19.2'
+    minecraft "com.mojang:minecraft:${mcVersion}"
     mappings loom.officialMojangMappings()
-    modImplementation 'net.fabricmc:fabric-loader:0.14.21'
+    modImplementation 'net.fabricmc:fabric-loader:0.15.11'
     if (providers.gradleProperty('irisCompat').isPresent()) {
-        modLocalRuntime 'maven.modrinth:iris:1.6.11+1.19.2'
-        if (!providers.gradleProperty('irisNoSodium').isPresent()) {
-            modLocalRuntime 'maven.modrinth:sodium:mc1.19.2-0.4.4'
+        if (mcVersion == '1.20.1') {
+            modLocalRuntime 'maven.modrinth:iris:1.7.2+1.20.1'
+            if (!providers.gradleProperty('irisNoSodium').isPresent()) {
+                modLocalRuntime 'maven.modrinth:sodium:mc1.20.1-0.5.11'
+            }
+            modLocalRuntime 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
+        } else {
+            modLocalRuntime 'maven.modrinth:iris:1.6.11+1.19.2'
+            if (!providers.gradleProperty('irisNoSodium').isPresent()) {
+                modLocalRuntime 'maven.modrinth:sodium:mc1.19.2-0.4.4'
+            }
+            modLocalRuntime 'net.fabricmc.fabric-api:fabric-api:0.77.0+1.19.2'
         }
-        modLocalRuntime 'net.fabricmc.fabric-api:fabric-api:0.77.0+1.19.2'
         // Loom removes nested libraries from remapped mods; provide Iris's bundled libraries in development.
         runtimeOnly 'org.anarres:jcpp:1.4.14'
         runtimeOnly 'io.github.douira:glsl-transformer:2.0.0-pre13'
@@ -60,8 +69,9 @@ loom {
 
 processResources {
     inputs.property "version", project.version
+    inputs.property "mcVersion", mcVersion
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand "version": project.version, "mcVersion": mcVersion
     }
 }
 

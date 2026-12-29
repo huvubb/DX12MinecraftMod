@@ -10,6 +10,7 @@ run/
 *.exp
 *.dll
 !src/main/resources/natives/windows-x86_64/mesa-26.2.4/opengl32.dll
+!forge-1.20.1/src/main/resources/natives/windows-x86_64/mesa-26.2.4/opengl32.dll
 *.pdb
 *.ilk
 *.exe

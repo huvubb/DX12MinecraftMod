@@ -111,6 +111,6 @@ public final class Dx12Bootstrap implements PreLaunchEntrypoint {
     }
 
     public static String getRendererLine() {
-        return "DX12 device: " + renderer;
+        return (active ? "DX12 device: " : "GL device: ") + renderer;
     }
 }

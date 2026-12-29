@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://github.com/huvubb/DX12MinecraftMod/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="DX12 Renderer Mod"
+displayURL="https://github.com/huvubb/DX12MinecraftMod"
+authors="huvubb"
+displayTest="IGNORE_ALL_VERSION"
+description='''
+Render Minecraft through the Mesa Direct3D 12 backend, enabled automatically on Windows x64.
+Note for Forge 1.20.1: set earlyWindowControl = false in config/fml.toml (auto-configured on first launch if enabled).
+'''
+
+[[dependencies.${mod_id}]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="CLIENT"
